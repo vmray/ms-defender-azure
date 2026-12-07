@@ -147,6 +147,7 @@ $REQUIRED_WDATP_ROLES = @(
   "Alert.ReadWrite.All",
   "Machine.LiveResponse",
   "Machine.Read.All",
+  "Machine.ReadWrite.All",
   "Ti.ReadWrite",
   "Ti.ReadWrite.All",
   "Library.Manage"
