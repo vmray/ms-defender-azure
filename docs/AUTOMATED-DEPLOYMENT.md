@@ -183,6 +183,31 @@ https://login.microsoftonline.com/YOUR-TENANT-ID/adminconsent?client_id=YOUR-APP
 
 A Global Administrator opens it once and clicks **Accept**. The connector won't work until this is done.
 
+### App Registration permissions (for reference)
+
+The script adds these **application** permissions automatically. Listed here so you can verify them in Entra ID → App registrations → your app → API permissions (all must show **Granted** after admin consent).
+
+#### WindowsDefenderATP
+
+| Permission | Why |
+|---|---|
+| `Alert.ReadWrite.All` | Retrieve alerts and enrich them with sample information |
+| `Machine.LiveResponse` | Gather evidences from machines via Live Response |
+| `Machine.Read.All` | Retrieve information about machines |
+| `Machine.ReadWrite.All` | Run machine actions and update machine information. The Defender API rejects the call with `Missing application roles. API required roles: Machine.ReadWrite.All` if it is not granted |
+| `Ti.ReadWrite` | Retrieve and submit indicators (application specific) |
+| `Ti.ReadWrite.All` | Retrieve and submit indicators (general) |
+| `Library.Manage` | Upload the custom ps1 script used to retrieve AV related evidences |
+
+#### Microsoft Graph
+
+| Permission | Why |
+|---|---|
+| `SecurityAlert.ReadWrite.All` | Read and write all security alerts |
+| `SecurityIncident.ReadWrite.All` | Read and write all security incidents |
+
+> If you registered the app manually or before this permission was added, add `Machine.ReadWrite.All` under WindowsDefenderATP → Application permissions and click **Grant admin consent** again.
+
 ### B. Defender portal — Advanced Features
 
 Open [https://security.microsoft.com](https://security.microsoft.com) → **Settings → Endpoints → Advanced features**, and enable:

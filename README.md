@@ -127,6 +127,7 @@ In the VMRay Console, create a Connector API key:
 | Alert                | Alert.ReadWrite.All | Needed to retrieve and enrich alerts with sample information           |
 | Machine              | Machine.LiveResponse | Needed to gather evidences from machines                               |
 | Machine              | Machine.Read.All | Needed to retrieve information about machines                          |
+| Machine              | Machine.ReadWrite.All | Needed to run machine actions (e.g. Live Response sessions) and update machine information. Without it the Defender API returns `403 Missing application roles` |
 | Ti                   | Ti.ReadWrite | Needed to retrieve and submit indicators (application specific)        |
 | Ti                   | Ti.ReadWrite.All | Needed to retrieve and submit indicators (general)                     |
 | Library              | Library.Manage | Needed to upload custom ps1 script for retrieving AV related evidences |
